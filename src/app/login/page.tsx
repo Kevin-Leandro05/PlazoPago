@@ -206,6 +206,7 @@ export default function LoginPage() {
                     <button
                       key={opcion}
                       type="button"
+                      data-cy={`tipo-${opcion.toLowerCase()}`}
                       onClick={() => elegirTipo(opcion)}
                       className={cn(
                         "h-9 rounded-lg text-sm font-medium transition-colors",
@@ -221,6 +222,7 @@ export default function LoginPage() {
 
                 <Input
                   label={tipo}
+                  data-cy="input-documento"
                   inputMode="numeric"
                   autoComplete="username"
                   placeholder={
@@ -243,6 +245,7 @@ export default function LoginPage() {
 
                 <Input
                   label="Contraseña"
+                  data-cy="input-password"
                   type={showPassword ? "text" : "password"}
                   autoComplete="current-password"
                   placeholder="Tu contraseña"
@@ -270,7 +273,10 @@ export default function LoginPage() {
                 />
 
                 {error ? (
-                  <div className="animate-fade-in flex items-start gap-2 rounded-control border border-danger/30 bg-danger-soft px-3.5 py-2.5 text-sm text-danger">
+                  <div
+                    data-cy="login-error"
+                    className="animate-fade-in flex items-start gap-2 rounded-control border border-danger/30 bg-danger-soft px-3.5 py-2.5 text-sm text-danger"
+                  >
                     <AlertTriangleIcon className="mt-0.5 size-4 shrink-0" />
                     <span>{error}</span>
                   </div>
@@ -278,6 +284,7 @@ export default function LoginPage() {
 
                 <Button
                   type="submit"
+                  data-cy="btn-login"
                   size="lg"
                   fullWidth
                   loading={loading}
@@ -318,6 +325,7 @@ export default function LoginPage() {
                     <button
                       key={cuenta.documento}
                       type="button"
+                      data-cy="cuenta-prueba"
                       onClick={() => usarCuenta(cuenta)}
                       className="flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left transition-colors hover:bg-card/70"
                     >
